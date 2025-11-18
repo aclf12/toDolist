@@ -1,0 +1,92 @@
+/*Estilo Mobile First*/
+.principal{
+    width: 100vw;
+    height: 63vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+        0 2.8px 2.2px rgba(0, 0, 0, 0.034),
+        0 6.7px 5.3px rgba(0, 0, 0, 0.048),
+        0 12.5px 10px rgba(0, 0, 0, 0.06),
+        0 22.3px 17.9px rgba(0, 0, 0, 0.072),
+        0 41.8px 33.4px rgba(0, 0, 0, 0.086),
+        0 100px 80px rgba(0, 0, 0, 0.12)
+}
+.theme{
+    padding-top: 2em;
+    margin-block: 1em;
+    font-size: 4rem;
+    font-weight: 700;
+}
+.forms__{
+    width: 80vw;
+    background: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    padding: 2em;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow:
+        0 2.8px 2.2px rgba(0, 0, 0, 0.034),
+        0 6.7px 5.3px rgba(0, 0, 0, 0.048),
+        0 12.5px 10px rgba(0, 0, 0, 0.06),
+        0 22.3px 17.9px rgba(0, 0, 0, 0.072),
+        0 41.8px 33.4px rgba(0, 0, 0, 0.086),
+        0 100px 80px rgba(0, 0, 0, 0.12)
+}
+.input__{
+    background: transparent;
+    outline: none;
+    border: none;
+    border-bottom: 1px solid var(--color-font-dark);
+    font-family: var(--font_familia);
+    color: var(--color-font);
+    padding-bottom: .2em;
+}
+.label__{
+    margin-block: 0.7em;
+}
+.comp_urg{
+    margin-block: 0.5em;
+    margin-top: 1em;
+}
+.ranges{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.input__range{
+    margin-block: 1em;
+    margin-inline: .4em;
+    width: 100vw;
+    height: 1px;
+    accent-color: var(--color-font);
+}
+.number_{
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--color-font-dark);
+}
+.btn__{
+    border: none;
+    outline: none;
+    margin-top: 1em;
+    padding: .6em;
+    border-radius: 8px;
+    background-color: var(--color-font-dark);
+    font-family: var(--font_familia);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--color-font);
+
+    transition: .5s;
+}
+.btn__:hover{
+    background-color: var(--color-font);
+    color: var(--color-bg);
+    cursor: pointer;
+}

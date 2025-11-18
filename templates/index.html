@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../static/reset.css">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>To Do List</title>
+</head>
+<body>
+    <main class="principal">
+        <h1 class="theme">TO DO LIST</h1>
+        <form action="/create_task" method="POST" class="forms__">
+
+            <label class="label__" for="task_title">Titulo da Task:</label>
+            <input class="input__" type="text" name="task_title" id="task_title" placeholder="Titulo da Tarefa" required>
+
+            <label class="label__" for="task_description">Descrição:</label>
+            <textarea class="input__" name="task_description" id="task_description" placeholder="Descrição"></textarea>
+
+
+            <div class="comp_urg">
+                <label class="label__ cu" for="complexity">Complexidade: </label>
+                <div class="ranges">
+                    <input class="input__range" type="range" name="complexity" id="complexity" min="1" max = "10" value="6" step="1" oninput= "this.nextElementSibling.value = this.value">
+                    <output class="number_">6</output>
+                </div>
+
+                <label class="label__ cu" for="urgency">Urgencia: </label>
+                <div class="ranges">
+                    <input class="input__range" type="range" name="urgency" id="urgency" min="1" max = "10" value="6" step="1" oninput= "this.nextElementSibling.value = this.value">
+                    <output class="number_">6</output>
+                </div>
+            </div>
+
+            <button class="btn__" type="submit">Enviar</button>
+        </form>
+    </main>
+    <session class="tasks_organizacao">
+        <div class="list_ToDo">
+            <!--FAZER AGORA-->
+            <ul class="toDoList_ color_red_">
+                <h2 class="sub">FAZER AGORA!</h2>
+                {% if listDo_now %}
+                    {% for c in listDo_now %}
+                        <li class="item_list ">
+                            <div class="titulo_descri">
+                                <h3 class="tituloDaTarefa">{{c.title_task}}</h3>
+                                <p class="descricao">{{c.description_task}}</p>
+                            </div>
+                            <div class="form_btn">
+                                <form action="/update/{{c.id}}" method="POST" class="situacao_mudar">
+                                    <button type="submit" class="_btn">
+                                        {% if c.status == 'CONCLUIDO' %}
+                                            Ainda Pendente
+                                        {% else %}
+                                            Concluir
+                                        {% endif %}
+                                    </button>
+                                </form>
+                                <form action="/delete/{{c.id}}" method="post" class="situacao_mudar">
+                                    <button type="submit" class="_btn">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                        <p class="warning_">Não há tarefas</p>
+                {% endif %}
+            </ul>
+            <!--AGENDAR-->
+            <ul class="toDoList_ color_green_">
+                <h2 class="sub">AGENDAR</h2>
+                {% if listDo_agnd %}
+                    {% for c in listDo_agnd %}
+                        <li class="item_list">
+                            <div class="titulo_descri">
+                                <h3 class="tituloDaTarefa">{{c.title_task}}</h3>
+                                <p class="descricao">{{c.description_task}}</p>
+                            </div>
+                            <div class="form_btn">
+                                <form action="/update/{{c.id}}" method="POST" class="situacao_mudar">
+                                    <button type="submit" class="_btn">
+                                        {% if c.status == 'CONCLUIDO' %}
+                                            Ainda Pendente
+                                        {% else %}
+                                            Concluir
+                                        {% endif %}
+                                    </button>
+                                </form>
+                                <form action="/delete/{{c.id}}" method="post" class="situacao_mudar">
+                                    <button type="submit" class="_btn">Delete</button>
+                                </form>
+                            </div>
+                    {% endfor %}
+                {% else %}
+                        <p class="warning_">Não há tarefas</p>
+                {% endif %}
+            </ul>
+            <!--DELEGAR-->
+            <ul class="toDoList_ color_yllw_">
+                <h2 class="sub">DELEGAR</h2>
+                {% if listDo_passOther %}
+                    {% for c in listDo_passOther %}
+                        <li class="item_list">
+                            <div class="titulo_descri">
+                                <h3 class="tituloDaTarefa">{{c.title_task}}</h3>
+                                <p class="descricao">{{c.description_task}}</p>
+                            </div>
+                            <div class="form_btn">
+                                <form action="/update/{{c.id}}" method="POST" class="situacao_mudar">
+                                    <button type="submit" class="_btn">
+                                        {% if c.status == 'CONCLUIDO' %}
+                                            Ainda Pendente
+                                        {% else %}
+                                            Concluir
+                                        {% endif %}
+                                    </button>
+                                </form>
+                                <form action="/delete/{{c.id}}" method="post" class="situacao_mudar">
+                                    <button type="submit" class="_btn">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                        <p class="warning_ claro__">Não há tarefas</p>
+                {% endif %}
+            </ul>
+            <!--ELIMINAR-->
+            <ul class="toDoList_ color_blue_">
+                <h2 class="sub">ELIMINAR</h2>
+                {% if listDo_del %}
+                    {% for c in listDo_del %}
+                        <li class="item_list">
+                            <div class="titulo_descri">
+                                <h3 class="tituloDaTarefa">{{c.title_task}}</h3>
+                                <p class="descricao">{{c.description_task}}</p>
+                            </div>
+                            <div class="form_btn">
+                                <form action="/update/{{c.id}}" method="POST" class="situacao_mudar">
+                                    <button type="submit" class="_btn">
+                                        {% if c.status == 'CONCLUIDO' %}
+                                            Ainda Pendente
+                                        {% else %}
+                                            Concluir
+                                        {% endif %}
+                                    </button>
+                                </form>
+                                <form action="/delete/{{c.id}}" method="post" class="situacao_mudar">
+                                    <button type="submit" class="_btn">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                        <p class="warning_">Não há tarefas</p>
+                {% endif %}
+            </ul>
+        </div>
+        <div class="list_Done">
+
+        </div>
+    </session>
+  
+</body>
+</html>

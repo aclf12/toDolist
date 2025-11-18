@@ -1,0 +1,106 @@
+/*Mobile First*/
+.tasks_organizacao{
+    background-color: var(--color-font);
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 2em;
+}
+.toDoList_{
+    width: 80vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2em;
+    margin-top: 1em;
+    margin-bottom: 2em;
+    color: var(--color-bg);
+    border-radius: 9px;
+    box-shadow:
+        0 2.8px 2.2px rgba(0, 0, 0, 0.034),
+        0 6.7px 5.3px rgba(0, 0, 0, 0.048),
+        0 12.5px 10px rgba(0, 0, 0, 0.06),
+        0 22.3px 17.9px rgba(0, 0, 0, 0.072),
+        0 41.8px 33.4px rgba(0, 0, 0, 0.086),
+        0 100px 80px rgba(0, 0, 0, 0.12)
+}
+.color_red_{
+    background-color: #E74C3C;
+    color: var(--color-font);
+}
+.sub{
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1em;
+}
+.item_list{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.titulo_descri{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.tituloDaTarefa{
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: .5em;
+}
+.descricao{
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: .5em;
+}
+.form_btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: .5em;
+    margin-bottom: 1em;
+}
+.situacao_mudar{
+    margin-inline: .3em;
+}
+._btn{
+    width: 30vw;
+    background-color: var(--color-bg);
+    font-family: var(--font-familia);
+    font-weight: 600;
+    color: var(--color-font);
+    border-radius: 6px;
+    padding: .5em;
+    outline: none;
+    border: none;
+
+    transition: .5s;
+}
+._btn:hover{
+    background-color: var(--color-font);
+    color: var(--color-bg);
+    cursor: pointer;
+}
+.color_green_{
+    background-color: #2ECC71;
+    color: var(--color-font);
+}
+.color_yllw_{
+    background-color: #F1C40F;
+    color: var(--color-font);
+}
+.color_blue_{
+    background-color: #3498DB;
+    color: var(--color-font);
+}
+.warning_{
+    color: var(--color-font);
+    font-size: 1.2rem;
+}
